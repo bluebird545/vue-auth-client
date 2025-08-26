@@ -1,0 +1,257 @@
+@import './base.css';
+/* @import 'tailwindcss'; */
+
+$blue: #1F235C;
+$magenta: #C7577C;
+$cream: #EBE9DA;
+$focus: #2c76b3;
+$bg-dark: #3A1C71;
+$bg-light: #ee9ca7;
+/* #app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 2rem;
+  }
+} */
+
+a,
+.btn-as-link {
+  text-decoration: none;
+  color: var(--c-text);
+
+  &:hover {
+    color: $focus;
+    cursor: pointer;
+  }
+}
+
+a.link-as-btn {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 1rem 1.5rem;
+  border: 1px solid #EBE9DA;
+  background-color: #EBE9DA;
+}
+
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.glass-card {
+  /* width: 240px; */
+  /* height: 360px; */
+  // background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* border-radius: 20px; */
+  border: 1px solid rgba(255, 255, 255, 0.088);
+  /* box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 20px 10px rgba(255, 255, 255, 1); */
+  position: relative;
+  overflow: hidden;
+}
+
+/* .glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.8),
+    transparent
+  );
+} */
+
+/* .glass-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    transparent,
+    rgba(255, 255, 255, 0.3)
+  );
+} */
+
+.content-container {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 4rem;
+}
+
+.form-container,
+.profile-container {
+  width: 500px;
+  padding: 4rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: #1F235C;
+  background-color: $cream;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  h2 {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+}
+
+
+/** form styles */
+form {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  /* align-content: center; */
+  /* justify-content: center; */
+  /* justify-items: center; */
+}
+
+.form-group {
+  margin-bottom: 40px;
+}
+
+
+.float-label {
+  position: relative;
+
+  label {
+    position: absolute;
+    top: 4px;
+    pointer-events: none;
+
+    transform-origin: 0%;
+    transition-property: transform;
+    transition-duration: 300ms;
+
+    // &.required {
+    //   small {
+    //     color: red;
+    //   }
+    // }
+
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    height: 30px;
+    padding: 10px 0px;
+    // padding-left: 10px /* 0.625rem */;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--bg);
+    font-size: 0.875rem;
+
+    // &:placeholder-shown ~ label {
+    //   transform: scale(100%);
+    //   transform: translateY(0px);
+    // }
+    &:required {
+      + label:after {
+        content: '*';
+        color: red;
+      }
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $focus;
+
+      ~ label {
+        color: $focus;
+      }
+    }
+
+    &:focus ~ label,
+    &:not(:placeholder-shown) ~ label 
+    {
+      // color: $focus;
+      transform: translateY(-1.5rem) scale(.75);
+    }
+
+    
+  }
+}
+
+.submit-form-btn,
+button[type="submit"] {
+  display: block;
+  width: 50%;
+  margin: 10px auto 30px;
+  padding: 10px 5px;
+  border-radius: 20px;
+  background-color: var(--bg);
+  color: #FFFFFF;
+  text-align: center;
+
+  transition-duration: 300ms;
+  transition-property: background-color;
+
+  &:hover {
+    cursor: pointer;
+    background-color: $bg-light;
+    // background-color: lighten($color: $bg-dark, $amount: 30);
+  }
+
+  &:disabled {
+    cursor: default;
+    background-color: #55565f;
+  }
+}
+
+.form-errors {
+  color: rgb(236, 46, 46);
+}
